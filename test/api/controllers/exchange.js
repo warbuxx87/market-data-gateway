@@ -319,8 +319,8 @@ describe('> controllers', function() {
 		});
 
 		describe('> Given broken exchanges', function() {
-			['allcoin', 'quadrigacx'].forEach(function(exchangeName) {
-				it(`> [${exchangeName}] When trying to instantiate, then 503`, function(done) {
+			['quadrigacx'].forEach(function(exchangeName) {
+				it(`> [${exchangeName}''] When trying to instantiate, then 404`, function(done) {
 					request(server)
 						.post('/exchange/' + exchangeName)
 						.send({
