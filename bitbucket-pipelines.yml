@@ -1,4 +1,4 @@
-image:                                 scardon/ruby-node-alpine:2.4.4
+image:                                 node:12.13.1
 
 # This Will Run on Every Branch or Commit that is Not In Master Branch
 pipelines:
@@ -16,11 +16,11 @@ pipelines:
           - echo "Testing Node Package"
           - npm test
           - echo "Testing Integrations"
-          - npm test:integration
+          - npm run test:integration
           - echo "Testing Exchanges"
-          - npm generate:exchangeSummary
+          - npm run generate:exchangeSummary
           - echo "Publish Test Results"
-          - npm posttest
+          - npm run posttest
 # This Will Run on Every Branch or Commit that is In Master Branch
   branches:
     master:
@@ -39,7 +39,7 @@ pipelines:
             - echo "Testing Node Package"
             - npm test
             - echo "Testing Integrations"
-            - npm test:integration
+            - npm run test:integration
             - echo "Testing Exchanges"
             - npm generate:exchangeSummary
             - echo "Build NPM Tarball"
