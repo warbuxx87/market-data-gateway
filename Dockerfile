@@ -9,6 +9,7 @@ COPY . /www
 WORKDIR /www
 
 RUN npm install --python=`which python` --unsafe-perm=true
+RUN npm run prepack
 RUN npm pack
 
 # 10.15.3 - LTS
@@ -17,6 +18,7 @@ COPY --from=builder /www/ccxt-rest-*.tgz /tmp/
 RUN apk add ncurses alpine-sdk python
 RUN npm install -g /tmp/ccxt-rest-*.tgz --python=`which python` --no-save --unsafe-perm=true --allow-root
 RUN rm /tmp/ccxt-rest-*.tgz
+RUN npm run generate:docs
 
 ENV PORT 3000
 
