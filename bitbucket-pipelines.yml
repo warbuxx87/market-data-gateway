@@ -9,7 +9,7 @@ pipelines:
         script:
           - echo "Test & Build"
           - echo "Installing Build Dependencies"
-          - apt-get install --no-cache bash git openssh alpine-sdk python git mercurial zip openssh --no-cache ca-certificates
+          - apt-get install bash git openssh alpine-sdk python git mercurial zip openssh ca-certificates
           - cd $BITBUCKET_CLONE_DIR
           - echo "Installing Node Package"
           - npm install
@@ -30,7 +30,7 @@ pipelines:
           script:
             - echo "Test & Build"
             - echo "Installing Dependencies"
-            - apt-get install --no-cache bash git openssh alpine-sdk python git mercurial zip openssh --no-cache ca-certificates
+            - apt-get install bash git openssh alpine-sdk python git mercurial zip openssh ca-certificates
             - cd $BITBUCKET_CLONE_DIR
             - cp -r . /www
             - cd /www
@@ -93,8 +93,8 @@ pipelines:
             - echo "Update Documentation"
             - cd $BITBUCKET_CLONE_DIR
             - echo "Installing dependencies"
-            - apt-get install --nocache --update gcc musl-dev nodejs npm git mercurial openssh
-            - apt-get update && apt-get install --no-cache ca-certificates
+            - apt-get install --update gcc musl-dev nodejs npm git mercurial openssh
+            - apt-get update && apt-get install ca-certificates
             - git config --global url."git@bitbucket.org:".insteadOf "https://bitbucket.org/"
             - git config --global user.email "ryan@alkemi.ai"
             - echo "Generating API Docs"
