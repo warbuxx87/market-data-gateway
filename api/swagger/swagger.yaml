@@ -1,7 +1,9 @@
 openapi:                                    3.0.0
+host:                                       https://market-data.alkemi.tech/
 info:
   version:                                  "1.0.0"
   title:                                    Alkemi Market Data Gateway
+  description:                              Open Source Unified REST API of 100+ Crypto Exchange Sites
   contact:
     name:                                   "Alkemi Dev"
     email:                                  "dev@alkemi.ai"
@@ -11,7 +13,7 @@ servers:
 tags:
   - name:                                   Authentication API
     description:                            >-
-      Private fork of [CCXT](https://github.com/ccxt/ccxt) [MIT](https://github.com/ccxt/ccxt/blob/master/LICENSE.txt)
+
 
       APIs that manage [creation](/#createPrivateConnection) / [deletion](/#deletePrivateConnection) / [retrieving](/#getone) of exchange connections.
 
@@ -37,6 +39,10 @@ tags:
       binance your API Key and Secret like `POST:/exchange/binance -d {"id":"myBinance","apiKey":"binance-key","secret":"s3cret"}`, to
       get something like `{"token":"aaa.bbb.ccc"}`, which you can then use to execute
       `GET:/exchange/binance/balances -H "Authorization: Bearer aaa.bbb.ccc"` which would finally get your balances.
+
+      Private fork of [CCXT](https://github.com/ccxt/ccxt)
+      License:                              [MIT](https://github.com/ccxt/ccxt/blob/master/LICENSE.txt)
+
   - name:                                   Exchange Management API
     description:                            APIs for retrieving supported exchanges
   - name:                                   Public Data API
