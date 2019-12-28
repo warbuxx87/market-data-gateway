@@ -8,4 +8,4 @@ ENV PORT 3000
 
 EXPOSE 80
 
-CMD ["ccxt-rest"]
+CMD ["alkemi-market-data"]
