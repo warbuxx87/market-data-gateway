@@ -1,12 +1,8 @@
 {
-  "name": "ccxt-rest",
-  "version": "2.4.0",
-  "description": "Open Source Unified REST API of 100+ Crypto Exchange Sites",
-  "homepage": "https://ccxt-rest.io",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/ccxt-rest/ccxt-rest.git"
-  },
+  "name": "alkemi-market-data",
+  "version": "1.0.0",
+  "description": "Privately maintained fork of - CCXT Open Source Unified REST API of 100+ Crypto Exchange Sites",
+  "homepage": "https://alkemi.network",
   "keywords": [
     "algorithmic",
     "algotrading",

@@ -1,6 +1,6 @@
 openapi:                                    3.0.0
 info:
-  version:                                  "1"
+  version:                                  "1.0.0"
   title:                                    Alkemi Market Data Gateway
   contact:
     name:                                   "Alkemi Dev"
