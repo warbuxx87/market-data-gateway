@@ -15,7 +15,7 @@ info:
     email:                                  "hello@alkemi.ai"
     url:                                    "https://alkemi.network"
 servers:
-  - url:                                    'https://market-data.alkemi.tech/'
+  - url:                                    'http://localhost:3000/'
 tags:
   - name:                                   Authentication API
     description:                            >-
