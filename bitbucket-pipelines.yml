@@ -1,4 +1,4 @@
-image:                                 node:12.13.1
+image:                                 node:10.15.0
 
 # This Will Run on Every Branch or Commit that is Not In Master Branch
 pipelines:
@@ -12,7 +12,7 @@ pipelines:
           - apt-get update && apt-get install --yes zip git mercurial python ca-certificates
           - cd $BITBUCKET_CLONE_DIR
           - echo "Installing Node Package"
-          - npm install
+          - npm install -g
           - echo "Testing Node Package"
           - npm test
           - echo "Testing Integrations"
@@ -35,7 +35,7 @@ pipelines:
             - cp -r . /www
             - cd /www
             - echo "Installing Node Package"
-            - npm install
+            - npm install -g
             - echo "Testing Node Package"
             - npm test
             - echo "Testing Integrations"
