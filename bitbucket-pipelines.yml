@@ -35,6 +35,7 @@ pipelines:
             - echo "Installing Node Package"
             - npm install --unsafe-perm=true --allow-root
             - echo "Build NPM Tarball"
+            - npm run prepack
             - npm pack
             - echo "Zip up for AWS"
             - zip -r application.zip Dockerfile alkemi-market-data-*.tgz
