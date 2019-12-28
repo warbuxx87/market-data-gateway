@@ -9,7 +9,7 @@ pipelines:
         script:
           - echo "Test & Build"
           - echo "Installing Build Dependencies"
-          - apt-get install bash git openssh alpine-sdk python git mercurial zip openssh ca-certificates
+          - apt-get update && apt-get install --yes zip git mercurial python ca-certificates
           - cd $BITBUCKET_CLONE_DIR
           - echo "Installing Node Package"
           - npm install
@@ -30,7 +30,7 @@ pipelines:
           script:
             - echo "Test & Build"
             - echo "Installing Dependencies"
-            - apt-get install bash git openssh alpine-sdk python git mercurial zip openssh ca-certificates
+            - apt-get update && apt-get install --yes zip git mercurial python ca-certificates
             - cd $BITBUCKET_CLONE_DIR
             - cp -r . /www
             - cd /www
