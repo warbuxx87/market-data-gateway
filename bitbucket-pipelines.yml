@@ -42,8 +42,6 @@ pipelines:
             - npm test
             - echo "Testing Integrations"
             - npm run test:integration
-            - echo "Testing Exchanges"
-            - npm run generate:exchangeSummary
             - echo "Build NPM Tarball"
             - npm pack
             - echo "Zip up for AWS"
