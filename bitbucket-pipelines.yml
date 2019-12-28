@@ -26,7 +26,7 @@ pipelines:
   branches:
     master:
       - step:
-          name:                        "Test, Build, Upload"
+          name:                        "Build, Upload"
           deployment:                  test
           script:
             - echo "Test & Build"
@@ -38,10 +38,6 @@ pipelines:
             - echo "Installing Node Package"
             - npm update --dev --unsafe-perm=true --allow-root
             - npm install -g --unsafe-perm=true --allow-root
-            - echo "Testing Node Package"
-            - npm test
-            - echo "Testing Integrations"
-            - npm run test:integration
             - echo "Build NPM Tarball"
             - npm pack
             - echo "Zip up for AWS"
