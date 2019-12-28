@@ -886,7 +886,6 @@ paths:
           application/json:
             schema:
               type:                         array
-              items:
         required:                           false
       responses:
         "200":
