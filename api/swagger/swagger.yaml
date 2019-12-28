@@ -1,30 +1,23 @@
 openapi:                                    3.0.0
 info:
-  version:                                  "1.0.0"
-  title:                                    Alkemi - Market Data Gateway
-  description:                              >-
-        Open Source Unified REST API of 100+ Crypto Exchange Sites
-
-
-        Private fork of [CCXT](https://github.com/ccxt/ccxt)
-
-
-        License:                            [MIT](https://github.com/ccxt/ccxt/blob/master/LICENSE.txt)
+  version:                                  "2.4.0"
+  title:                                    CCXT REST
   contact:
-    name:                                   "Alkemi Network"
-    email:                                  "hello@alkemi.ai"
-    url:                                    "https://alkemi.network"
+    name:                                   "Adroit"
+    email:                                  "hello@adroit.ph"
+    url:                                    "https://adroit.ph/ccxt-rest-contact-us/"
+  license:
+    name:                                   "MIT"
+    url:                                    "https://github.com/ccxt-rest/ccxt-rest/blob/master/LICENSE.txt"
 servers:
   - url:                                    'http://localhost:3000/'
 tags:
   - name:                                   Authentication API
     description:                            >-
-
-
       APIs that manage [creation](/#createPrivateConnection) / [deletion](/#deletePrivateConnection) / [retrieving](/#getone) of exchange connections.
 
 
-      Most [Public Data APIs](/#market-data-gateway-public-data-api) by most exchanges can be used without providing the API Key and Secret.
+      Most [Public Data APIs](/#ccxt-rest-public-data-api) by most exchanges can be used without providing the API Key and Secret.
 
 
       For example, you get retrieve the market of binance by doing `GET:/exchange/binance/market` directly and would be able to get
@@ -40,12 +33,11 @@ tags:
       through and would be able to get cointiger's market.
 
 
-      Furthemore, all [Private Data APIs](/#market-data-gateway-private-data-api) of all exchanges would require API Key and Secret. Thus,
+      Furthemore, all [Private Data APIs](/#ccxt-rest-private-data-api) of all exchanges would require API Key and Secret. Thus,
       although `GET:/exchange/binance/market` would work, doing `GET:/exchange/binance/balances` will not. You'd have to provide first
       binance your API Key and Secret like `POST:/exchange/binance -d {"id":"myBinance","apiKey":"binance-key","secret":"s3cret"}`, to
       get something like `{"token":"aaa.bbb.ccc"}`, which you can then use to execute
       `GET:/exchange/binance/balances -H "Authorization: Bearer aaa.bbb.ccc"` which would finally get your balances.
-
   - name:                                   Exchange Management API
     description:                            APIs for retrieving supported exchanges
   - name:                                   Public Data API
