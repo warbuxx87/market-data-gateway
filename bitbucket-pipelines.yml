@@ -37,11 +37,11 @@ pipelines:
             - cd /www
             - echo "Installing Node Package"
             - npm update --dev --unsafe-perm=true --allow-root
-            - npm install -g --unsafe-perm=true --allow-root
+            - npm install
             - echo "Build NPM Tarball"
             - npm pack
             - echo "Zip up for AWS"
-            - zip -r application.zip .
+            - zip -r application.zip $BITBUCKET_CLONE_DIR/Dockerfile alkemi-market-data-*.tgz
             - mv application.zip $BITBUCKET_CLONE_DIR
             - cd $BITBUCKET_CLONE_DIR
             - pipe:                    atlassian/aws-elasticbeanstalk-deploy:0.5.4
