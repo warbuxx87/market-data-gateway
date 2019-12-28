@@ -8,7 +8,7 @@ COPY . /www
 
 WORKDIR /www
 
-RUN npm install --python=`which python` --unsafe-perm=true
+RUN npm install --python=`which python` --unsafe-perm=true --allow-root
 RUN npm pack
 
 # 10.15.3 - LTS
