@@ -29,6 +29,7 @@ pipelines:
           name:                        "Upload"
           deployment:                  test
           script:
+            - apt-get update && apt-get install --yes zip git mercurial python ca-certificates
             - echo "Zip up for AWS"
             - zip -r application.zip .
             - pipe:                    atlassian/aws-elasticbeanstalk-deploy:0.5.4
