@@ -1,4 +1,4 @@
-image:                                 node:10.15.0
+image:                                 node:10.15.3
 
 # This Will Run on Every Branch or Commit that is Not In Master Branch
 pipelines:
@@ -12,7 +12,8 @@ pipelines:
           - apt-get update && apt-get install --yes zip git mercurial python ca-certificates
           - cd $BITBUCKET_CLONE_DIR
           - echo "Installing Node Package"
-          - npm install -g
+          - npm update --dev --unsafe-perm=true --allow-root
+          - npm install -g --unsafe-perm=true --allow-root
           - echo "Testing Node Package"
           - npm test
           - echo "Testing Integrations"
@@ -35,7 +36,8 @@ pipelines:
             - cp -r . /www
             - cd /www
             - echo "Installing Node Package"
-            - npm install -g
+            - npm update --dev --unsafe-perm=true --allow-root
+            - npm install -g --unsafe-perm=true --allow-root
             - echo "Testing Node Package"
             - npm test
             - echo "Testing Integrations"
@@ -101,9 +103,8 @@ pipelines:
             - echo "Cloning Github api-docs"
             - cd .. && git clone git@github.com:project-alkemi/api-docs.git && cd api-docs
             - echo "Installing spectacle"
-            - npm install -g spectacle-docs
+            - npm install -g spectacle-docs --unsafe-perm=true --allow-root
             - echo "Generating New Docs"
-            - rm -r $APPLICATION_NAME-api
             - spectacle -t $APPLICATION_NAME-api $BITBUCKET_CLONE_DIR/api/swagger/swagger.yaml
             - echo "Pushing back to Github"
             - COMMIT_MSG="API Docs $APPLICATION_NAME-$BITBUCKET_BUILD_NUMBER"
