@@ -10,6 +10,7 @@ pipelines:
           - echo "Test & Build"
           - echo "Installing Build Dependencies"
           - apk add --no-cache bash git openssh alpine-sdk python git mercurial zip openssh --no-cache ca-certificates
+          - cd $BITBUCKET_CLONE_DIR
           - echo "Installing Node Package"
           - npm install
           - echo "Testing Node Package"
@@ -30,7 +31,8 @@ pipelines:
             - echo "Test & Build"
             - echo "Installing Dependencies"
             - apk add --no-cache bash git openssh alpine-sdk python git mercurial zip openssh --no-cache ca-certificates
-            - cp $BITBUCKET_CLONE_DIR /www
+            - cd $BITBUCKET_CLONE_DIR
+            - cp . /www
             - cd /www
             - echo "Installing Node Package"
             - npm install
