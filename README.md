@@ -1,24 +1,4 @@
-<p align="center">
-<a href="https://ccxt-rest.io" alt="CCXT-REST"><img src="https://ccxt-rest.io/img/ccxt-rest-signature.png" width=700 alt="CCXT-REST"></a>
-</p>
-
-<div align="center" style="font-size:2em;font-style:bold;margin:-0.5em 0 -0.5em 0">
-<a href="https://ccxt-rest.io" alt="CCXT-REST">ccxt-rest.io</a>
-</div>
-
-<p align="center" style="font-style:italic;padding-bottom:2em;">
-Connect to 100+ <span style="font-style:bold;text-decoration:underline;font-size:1.5em">C</span>rypto <span style="font-style:bold;text-decoration:underline;font-size:1.5em">C</span>urrency e<span style="font-style:bold;text-decoration:underline;font-size:1.5em">X</span>change <span style="font-style:bold;text-decoration:underline;font-size:1.5em">T</span>rading platforms using the same <span style="font-style:bold;text-decoration:underline;font-size:1.5em">REST</span> API!
-</p>
-
-[![Build Status](https://travis-ci.org/ccxt-rest/ccxt-rest.svg)](https://travis-ci.org/ccxt-rest/ccxt-rest)
-[![npm](https://img.shields.io/npm/v/ccxt-rest.svg)](https://npmjs.com/package/ccxt-rest)
-[![NPM Downloads](https://img.shields.io/npm/dm/ccxt-rest.svg)](https://www.npmjs.com/package/ccxt-rest)
-[![Docker Pulls](https://img.shields.io/docker/pulls/ccxtrest/ccxt-rest.svg)](https://img.shields.io/docker/pulls/ccxtrest/ccxt-rest.svgt)
-[![Supported Exchanges](https://img.shields.io/badge/exchanges-133-blue.svg)](https://github.com/ccxt/ccxt/wiki/Exchange-Markets)
-
-[![Gitter](https://img.shields.io/gitter/room/ccxt-rest/community.svg)](https://gitter.im/ccxt-rest/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
-
-[![Hire Us](https://img.shields.io/badge/Need%20a%20Feature%3F-Hire%20Us-green.svg)](https://adroit.ph/ccxt-rest-contact-us/)
+![Website](https://img.shields.io/website?down_color=red&down_message=offline&label=API&style=for-the-badge&up_color=blue&up_message=Online&url=https%3A%2F%2Fmarket-data.alkemi.tech)
 
 # Table of Contents
 
@@ -162,7 +142,7 @@ For a complete list of API, see https://ccxt-rest.io
 
 ![CCXT-REST API Documentation](https://ccxt-rest.io/img/ccxt-rest-docs.png)
 
-# Exchange Summary 
+# Exchange Summary
 
 For a full list of supported exchanges and as to which of their APIs are public, private or even broken, checkout https://ccxt-rest.io/docs/exchange_api_status. The format there looks something like this
 
@@ -170,7 +150,7 @@ _**Note: The table below is just an example. This does NOT represent the current
 
 | Exchange | Connect | Market | Ticker | Tickers | Order Book | Trades |
 | -------- | ------- | ------ | ------ | ------- | ---------- | ------ |
-| ...      | ...     | ...    | ...    | ...     | ...        | ...    | 
+| ...      | ...     | ...    | ...    | ...     | ...        | ...    |
 | _(sample only)_ | _(sample only)_ | _(sample only)_ | _(sample only)_ | _(sample only)_ | _(sample only)_ | _(sample only)_ |
 | binance  | ![Public API](https://img.shields.io/badge/Public%20API-green.svg) | ![Public API](https://img.shields.io/badge/Public%20API-green.svg) | ![Public API](https://img.shields.io/badge/Public%20API-green.svg) | ![Public API](https://img.shields.io/badge/Public%20API-green.svg)| ![Public API](https://img.shields.io/badge/Public%20API-green.svg) | ![Public API](https://img.shields.io/badge/Public%20API-green.svg) |
 | coinspot  | ![Public API](https://img.shields.io/badge/Public%20API-green.svg) | ![Public API](https://img.shields.io/badge/Public%20API-green.svg) | ![Private API](https://img.shields.io/badge/Private%20API-blue.svg) | ![Not Supported](https://img.shields.io/badge/Not%20Supported-yellow.svg)| ![Private API](https://img.shields.io/badge/Private%20API-blue.svg) | ![Private API](https://img.shields.io/badge/Private%20API-blue.svg) |
@@ -179,13 +159,13 @@ _**Note: The table below is just an example. This does NOT represent the current
 | poloniex | ![Public API](https://img.shields.io/badge/Public%20API-green.svg) | ![Public API](https://img.shields.io/badge/Public%20API-green.svg) | ![Public API](https://img.shields.io/badge/Public%20API-green.svg) | ![Public API](https://img.shields.io/badge/Public%20API-green.svg)| ![Public API](https://img.shields.io/badge/Public%20API-green.svg) | ![Public API](https://img.shields.io/badge/Public%20API-green.svg) |
 | quadrigacx | ![Public API](https://img.shields.io/badge/Public%20API-green.svg) | ![Public API](https://img.shields.io/badge/Public%20API-green.svg) | ![Error: Unexpected](https://img.shields.io/badge/Error%3A%20Unexpected-red.svg) | ![Error: Unexpected](https://img.shields.io/badge/Error%3A%20Unexpected-red.svg) | ![Error: Unexpected](https://img.shields.io/badge/Error%3A%20Unexpected-red.svg) | ![Error: Unexpected](https://img.shields.io/badge/Error%3A%20Unexpected-red.svg) |
 | _(sample only)_ | _(sample only)_ | _(sample only)_ | _(sample only)_ | _(sample only)_ | _(sample only)_ | _(sample only)_ |
-| ...      | ...     | ...    | ...    | ...     | ...        | ...    | 
+| ...      | ...     | ...    | ...    | ...     | ...        | ...    |
 
 _**Note: The table above is just an example. This does NOT represent the current state of these API statuses**_
 
 For full list of the current statuses, see https://ccxt-rest.io/docs/exchange_api_status
 
-# Feature / Support Request 
+# Feature / Support Request
 
 Need a feature or need support? Reach out and let us know what you need.
 
