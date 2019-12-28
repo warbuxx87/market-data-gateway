@@ -46,6 +46,7 @@ pipelines:
             - npm pack
             - echo "Zip up for AWS"
             - zip -r application.zip .
+            - mv application.zip $BITBUCKET_CLONE_DIR
             - pipe:                    atlassian/aws-elasticbeanstalk-deploy:0.5.4
               variables:
                 AWS_ACCESS_KEY_ID:     $AWS_ACCESS_KEY_ID
@@ -87,7 +88,7 @@ pipelines:
                 ENVIRONMENT_NAME:      '$APPLICATION_NAME-production'
                 WAIT:                  'true'
       - step:
-          name:                        "Push Documentation to Github"
+          name:                        "Push Docs to Github"
           trigger:                     manual
           script:
             - echo "Update Documentation"
