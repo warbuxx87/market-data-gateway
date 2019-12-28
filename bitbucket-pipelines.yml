@@ -39,7 +39,6 @@ pipelines:
             - npm update --dev --unsafe-perm=true --allow-root
             - npm install -g --unsafe-perm=true --allow-root
             - echo "Build NPM Tarball"
-            - npm run prepack
             - npm pack
             - echo "Zip up for AWS"
             - zip -r application.zip .
