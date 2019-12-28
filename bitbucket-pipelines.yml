@@ -32,18 +32,12 @@ pipelines:
             - echo "Test & Build"
             - echo "Installing Dependencies"
             - apt-get update && apt-get install --yes zip git mercurial python ca-certificates
-            - cd $BITBUCKET_CLONE_DIR
-            - cp -r . /www
-            - cd /www
             - echo "Installing Node Package"
-            - npm update --dev --unsafe-perm=true --allow-root
-            - npm install
+            - npm install --unsafe-perm=true --allow-root
             - echo "Build NPM Tarball"
             - npm pack
             - echo "Zip up for AWS"
-            - zip -r application.zip $BITBUCKET_CLONE_DIR/Dockerfile alkemi-market-data-*.tgz
-            - mv application.zip $BITBUCKET_CLONE_DIR
-            - cd $BITBUCKET_CLONE_DIR
+            - zip -r application.zip Dockerfile alkemi-market-data-*.tgz
             - pipe:                    atlassian/aws-elasticbeanstalk-deploy:0.5.4
               variables:
                 AWS_ACCESS_KEY_ID:     $AWS_ACCESS_KEY_ID
