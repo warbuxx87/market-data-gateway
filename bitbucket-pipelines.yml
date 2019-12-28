@@ -1,0 +1,110 @@
+image:                                 scardon/ruby-node-alpine:2.4.4
+
+# This Will Run on Every Branch or Commit that is Not In Master Branch
+pipelines:
+  default:
+    - step:
+        name:                          "Test"
+        deployment:                    test
+        script:
+          - echo "Test & Build"
+          - echo "Installing Build Dependencies"
+          - apk add --no-cache bash git openssh alpine-sdk python git mercurial zip openssh --no-cache ca-certificates
+          - echo "Installing Node Package"
+          - npm install
+          - echo "Testing Node Package"
+          - npm test
+          - echo "Testing Integrations"
+          - npm test:integration
+          - echo "Testing Exchanges"
+          - npm generate:exchangeSummary
+          - echo "Publish Test Results"
+          - npm posttest
+# This Will Run on Every Branch or Commit that is In Master Branch
+  branches:
+    master:
+      - step:
+          name:                        "Test, Build, Upload"
+          deployment:                  test
+          script:
+        script:
+            - echo "Test & Build"
+            - echo "Installing Dependencies"
+            - apk add --no-cache bash git openssh alpine-sdk python git mercurial zip openssh --no-cache ca-certificates
+            - cp $BITBUCKET_CLONE_DIR /www
+            - cd /www
+            - echo "Installing Node Package"
+            - npm install
+            - echo "Testing Node Package"
+            - npm test
+            - echo "Testing Integrations"
+            - npm test:integration
+            - echo "Testing Exchanges"
+            - npm generate:exchangeSummary
+            - echo "Build NPM Tarball"
+            - npm pack
+            - echo "Zip up for AWS"
+            - zip -r application.zip .
+            - pipe:                    atlassian/aws-elasticbeanstalk-deploy:0.5.4
+              variables:
+                AWS_ACCESS_KEY_ID:     $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION:    $AWS_DEFAULT_REGION
+                APPLICATION_NAME:      '$APPLICATION_NAME'
+                COMMAND:               'upload-only'
+                ZIP_FILE:              'application.zip'
+                VERSION_LABEL:         '$APPLICATION_NAME-$BITBUCKET_BUILD_NUMBER'
+      - step:
+          name:                        "Deploy to Staging"
+          deployment:                  staging
+          script:
+          - echo "Deployment to Staging!"
+          - pipe:                      atlassian/aws-elasticbeanstalk-deploy:0.5.4
+            variables:
+              AWS_ACCESS_KEY_ID:       $AWS_ACCESS_KEY_ID
+              AWS_SECRET_ACCESS_KEY:   $AWS_SECRET_ACCESS_KEY
+              AWS_DEFAULT_REGION:      $AWS_DEFAULT_REGION
+              APPLICATION_NAME:        '$APPLICATION_NAME'
+              COMMAND:                 'deploy-only'
+              VERSION_LABEL:           '$APPLICATION_NAME-$BITBUCKET_BUILD_NUMBER'
+              ENVIRONMENT_NAME:        '$APPLICATION_NAME-staging'
+              WAIT:                    'true'
+      - step:
+          name:                        "Deploy to Production"
+          deployment:                  production
+          trigger:                     manual
+          script:
+            - echo "Deployment to Production!"
+            - pipe:                    atlassian/aws-elasticbeanstalk-deploy:0.5.4
+              variables:
+                AWS_ACCESS_KEY_ID:     $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION:    $AWS_DEFAULT_REGION
+                APPLICATION_NAME:      '$APPLICATION_NAME'
+                COMMAND:               'deploy-only'
+                VERSION_LABEL:         '$APPLICATION_NAME-$BITBUCKET_BUILD_NUMBER'
+                ENVIRONMENT_NAME:      '$APPLICATION_NAME-production'
+                WAIT:                  'true'
+      - step:
+          name:                        "Push Documentation to Github"
+          trigger:                     manual
+          script:
+            - echo "Update Documentation"
+            - cd $BITBUCKET_CLONE_DIR
+            - echo "Installing dependencies"
+            - apk add --nocache --update gcc musl-dev nodejs npm git mercurial openssh
+            - apk update && apk add --no-cache ca-certificates
+            - git config --global url."git@bitbucket.org:".insteadOf "https://bitbucket.org/"
+            - git config --global user.email "ryan@alkemi.ai"
+            - echo "Generating API Docs"
+            - echo "Cloning Github api-docs"
+            - cd .. && git clone git@github.com:project-alkemi/api-docs.git && cd api-docs
+            - echo "Installing spectacle"
+            - npm install -g spectacle-docs
+            - echo "Generating New Docs"
+            - rm -r $APPLICATION_NAME-api
+            - spectacle -t $APPLICATION_NAME-api $BITBUCKET_CLONE_DIR/api/swagger/swagger.yaml
+            - echo "Pushing back to Github"
+            - COMMIT_MSG="API Docs $APPLICATION_NAME-$BITBUCKET_BUILD_NUMBER"
+            - echo $COMMIT_MSG
+            - git add . && git commit -m "$COMMIT_MSG" && git push

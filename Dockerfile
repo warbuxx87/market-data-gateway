@@ -1,22 +1,15 @@
-FROM scardon/ruby-node-alpine:2.4.4 as builder
-
-LABEL authors="Franz See <franz@see.net.ph>"
-
-RUN apk add --no-cache bash git openssh alpine-sdk python
-
-COPY . /www
-
-WORKDIR /www
-
-RUN npm install
-RUN npm pack
-
 # 10.15.3 - LTS
 FROM node:10.15.3-alpine
-COPY --from=builder /www/ccxt-rest-*.tgz /tmp/
+COPY . /www/ccxt-rest-*.tgz /tmp/
 RUN apk add ncurses alpine-sdk python
 RUN npm install -g ccxt-rest --python=`which python` --no-save --unsafe-perm=true --allow-root
 RUN rm /tmp/ccxt-rest-*.tgz
+RUN npm postinstall
+RUN npm prepack
+RUN npm test
+RUN npm test:Integration
+RUN npm generate:exchangeSummary
+RUN npm postgenerate:exchangeSummary
 
 ENV PORT 3000
 
