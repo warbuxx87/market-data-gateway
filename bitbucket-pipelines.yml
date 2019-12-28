@@ -88,7 +88,7 @@ pipelines:
                 ENVIRONMENT_NAME:      '$APPLICATION_NAME-production'
                 WAIT:                  'true'
       - step:
-          name:                        "Push Docs to Github"
+          name:                        "Push Docs Spectacle"
           trigger:                     manual
           script:
             - echo "Update Documentation"
@@ -105,6 +105,28 @@ pipelines:
             - npm install -g spectacle-docs --unsafe-perm=true --allow-root
             - echo "Generating New Docs"
             - spectacle -t $APPLICATION_NAME-api $BITBUCKET_CLONE_DIR/api/swagger/swagger.yaml
+            - echo "Pushing back to Github"
+            - COMMIT_MSG="API Docs $APPLICATION_NAME-$BITBUCKET_BUILD_NUMBER"
+            - echo $COMMIT_MSG
+            - git add . && git commit -m "$COMMIT_MSG" && git push
+      - step:
+          name:                        "Push Docs ReDoc"
+          trigger:                     manual
+          script:
+            - echo "Update Documentation"
+            - cd $BITBUCKET_CLONE_DIR
+            - echo "Installing dependencies"
+            - apt-get install --update gcc musl-dev nodejs npm git mercurial openssh
+            - apt-get update && apt-get install ca-certificates
+            - git config --global url."git@bitbucket.org:".insteadOf "https://bitbucket.org/"
+            - git config --global user.email "ryan@alkemi.ai"
+            - echo "Generating API Docs"
+            - echo "Cloning Github api-docs"
+            - cd .. && git clone git@github.com:project-alkemi/api-docs.git && cd api-docs
+            - echo "Installing ReDoc"
+            - npm install -g redoc-cli --unsafe-perm=true --allow-root
+            - echo "Generating New Docs"
+            - redoc-cli bundle -o $APPLICATION_NAME-api/index.html $BITBUCKET_CLONE_DIR/api/swagger/swagger.yaml
             - echo "Pushing back to Github"
             - COMMIT_MSG="API Docs $APPLICATION_NAME-$BITBUCKET_BUILD_NUMBER"
             - echo $COMMIT_MSG
