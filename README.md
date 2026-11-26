@@ -1,3 +1,23 @@
+# Market Data Gateway
+
+> Unified REST API over 100+ crypto exchanges with JWT auth, an OpenAPI spec and SQL persistence, extended from ccxt-rest. Node.js · Sequelize.
+
+<p>
+<img src="https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
+<img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express" />
+<img src="https://img.shields.io/badge/Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black" alt="Swagger" />
+<img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+<img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+<img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
+</p>
+
+**About this repo:** Alkemi's production market-data gateway, extended from [ccxt-rest](https://github.com/franz-see/ccxt-rest) by Franz See (MIT). I added JWT-authenticated access, an OpenAPI/Swagger contract (`oas-tools`), Sequelize persistence (Postgres, MySQL, MariaDB, SQLite, MSSQL), generated client SDKs, a docs site, and Docker/CI deployment. It served `market-data.alkemi.tech` (2019–2020, 40 commits). The original documentation follows.
+
+---
+
+<details open>
+<summary><b>Original README</b></summary>
+
 ![Website](https://img.shields.io/website?down_color=red&down_message=offline&label=API&style=for-the-badge&up_color=blue&up_message=Online&url=https%3A%2F%2Fmarket-data.alkemi.tech)
 
 # Table of Contents
@@ -170,3 +190,6 @@ For full list of the current statuses, see https://ccxt-rest.io/docs/exchange_ap
 Need a feature or need support? Reach out and let us know what you need.
 
 [![Hire Us](https://img.shields.io/badge/Need%20a%20Feature%3F-Hire%20Us-green.svg)](https://adroit.ph/ccxt-rest-contact-us/)
+
+
+</details>
